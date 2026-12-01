@@ -3,8 +3,9 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "./ui/drawer";
 import TrafficInfos from "./TrafficInfos";
 import LineLabel from "./LineLabel";
 import { useEffect, useState } from "react";
-import { getRelativeSecondsPast } from "@/lib/utils";
+import { cn, getRelativeSecondsPast } from "@/lib/utils";
 import Spinner from "./ui/spinner";
+import { AlertTriangle } from "lucide-react";
 
 export default function LineDetailSheet() {
   const activeRoute = useRouteStore((state) => state.active);
@@ -15,7 +16,7 @@ export default function LineDetailSheet() {
   useEffect(() => {
     const updateCounter = () => {
       setLastUpdateSec(
-        getRelativeSecondsPast(new Date(activeRouteData!.lastUpdate))
+        getRelativeSecondsPast(new Date(activeRouteData!.lastUpdate)),
       );
     };
 
@@ -32,6 +33,9 @@ export default function LineDetailSheet() {
     };
   }, [activeRouteData]);
 
+  // the server pushes every 15s, so >20s means a push never arrived
+  const outOfSync = lastUpdateSec != null && lastUpdateSec > 20;
+
   return (
     <Drawer
       open={!!activeRoute}
@@ -47,8 +51,16 @@ export default function LineDetailSheet() {
               <div className="flex items-center">
                 <LineLabel route={activeRoute} />
                 {lastUpdateSec != null && (
-                  <p className="w-full text-right opacity-90 text-sm font-normal">
-                    Last update {lastUpdateSec}s ago
+                  <p
+                    className={cn(
+                      "flex w-full items-center justify-end gap-1 text-right text-sm font-normal",
+                      outOfSync ? "font-semibold text-amber-600" : "opacity-90",
+                    )}
+                  >
+                    {outOfSync && <AlertTriangle className="size-4 shrink-0" />}
+                    {outOfSync
+                      ? `Out of sync (last update ${lastUpdateSec}s ago)`
+                      : `Last update ${lastUpdateSec}s ago`}
                   </p>
                 )}
               </div>
