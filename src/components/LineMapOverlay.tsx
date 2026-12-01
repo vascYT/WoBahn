@@ -57,7 +57,7 @@ function VehicleMarker({ route, vehicle }: { route: Route; vehicle: Vehicle }) {
               </>
             )}
             {vehicle.barrierFree && (
-              <Accessibility className="bg-blue-600 rounded-full stroke-white p-[2px] size-5 mt-1" />
+              <Accessibility className="bg-blue-600 rounded-full stroke-white p-0.5 size-5 mt-1" />
             )}
           </>
         }
@@ -139,7 +139,7 @@ function StationPopup({
       Next depature: {nextDepature.minutes > 0 && nextDepature.minutes + "m "}
       {nextDepature.seconds}s
       {station.barrierFree && (
-        <Accessibility className="bg-blue-600 rounded-full stroke-white p-[2px] size-5 mt-1" />
+        <Accessibility className="bg-blue-600 rounded-full stroke-white p-0.5 size-5 mt-1" />
       )}
     </Popup>
   );
