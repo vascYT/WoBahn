@@ -72,7 +72,7 @@ export class LocationController {
             this.emitter.emit(routeStr, data);
           }
         } catch (e) {
-          console.error("Error refetching monitors");
+          console.error("Error refetching monitors", e);
         }
       } else {
         this.stopUpdates();

@@ -40,6 +40,7 @@ export async function fetchMonitors(routesStr: string[]) {
   if (import.meta.env.DEV) console.log(`Refetching ${url}`);
 
   const res = await fetch(url);
+  if (!res.ok) throw new Error(`Monitor API responded ${res.status}`);
   const data = await res.json();
 
   return data as MonitorRes;
