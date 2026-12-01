@@ -19,7 +19,6 @@
           45,
           46,
           47,
-          48,
           49,
           50,
           51,
@@ -56,7 +55,6 @@
           13,
           14,
           15,
-          16,
           17,
           18,
           19,
@@ -138,7 +136,6 @@
           13,
           14,
           15,
-          16,
           269,
           270,
           271,
@@ -335,7 +332,7 @@
       "H": {
         "directionLabel": "Unter St. Veit, Hummelgasse",
         "stops": [
-          560,
+          3468,
           561,
           562,
           563,
@@ -380,7 +377,7 @@
           586,
           587,
           588,
-          560
+          3468
         ]
       }
     }
@@ -592,7 +589,7 @@
     "lineLabel": "18",
     "directions": {
       "H": {
-        "directionLabel": "Schlachthausgasse U",
+        "directionLabel": "Stadion U, Handelskai",
         "stops": [
           508,
           462,
@@ -613,13 +610,25 @@
           293,
           2619,
           836,
-          837
+          837,
+          3602,
+          3603,
+          2632,
+          3604,
+          2420,
+          3605
         ]
       },
       "R": {
         "directionLabel": "Burggasse, Stadthalle U",
         "stops": [
-          3602,
+          3605,
+          3606,
+          2422,
+          3607,
+          2750,
+          3608,
+          3609,
           3568,
           843,
           2620,
@@ -850,7 +859,7 @@
       "H": {
         "directionLabel": "Stammersdorf",
         "stops": [
-          2228,
+          3472,
           2172,
           2205,
           2192,
@@ -862,13 +871,13 @@
           2227,
           2210,
           2211,
-          2212
+          84
         ]
       },
       "R": {
         "directionLabel": "Franz-Jonas-Platz",
         "stops": [
-          2212,
+          84,
           2216,
           2217,
           2226,
@@ -880,7 +889,7 @@
           2213,
           2222,
           2189,
-          2228
+          3472
         ]
       }
     }
@@ -970,7 +979,6 @@
           13,
           14,
           15,
-          16,
           17,
           18,
           19,
@@ -1014,7 +1022,6 @@
           45,
           46,
           47,
-          48,
           49,
           50,
           51,
@@ -1358,7 +1365,7 @@
         ]
       },
       "R": {
-        "directionLabel": "Ring, Volkstheater U",
+        "directionLabel": "Parlament, U Volkstheater",
         "stops": [
           7551,
           1386,
@@ -1412,7 +1419,7 @@
         ]
       },
       "R": {
-        "directionLabel": "Ring, Volkstheater U",
+        "directionLabel": "Parlament, U Volkstheater",
         "stops": [
           1462,
           1463,
@@ -1690,8 +1697,7 @@
           1924,
           1925,
           1926,
-          1928,
-          299
+          1928
         ]
       }
     }
@@ -1708,7 +1714,6 @@
           45,
           46,
           47,
-          48,
           49,
           50,
           51,
@@ -1771,7 +1776,6 @@
           13,
           14,
           15,
-          16,
           17,
           18,
           19,
@@ -1792,6 +1796,7 @@
           2683,
           313,
           2685,
+          8221,
           2754,
           5547,
           2202,
@@ -2216,6 +2221,40 @@
           3246,
           3253,
           3349
+        ]
+      }
+    }
+  },
+  "251": {
+    "type": "ptBusCity",
+    "lineLabel": "51B",
+    "directions": {
+      "H": {
+        "directionLabel": "Hanuschkrankenhaus",
+        "stops": [
+          2671,
+          138,
+          139,
+          140,
+          151,
+          152,
+          153,
+          3936,
+          2660
+        ]
+      },
+      "R": {
+        "directionLabel": "Hietzing U",
+        "stops": [
+          2660,
+          3937,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          2671
         ]
       }
     }
@@ -2888,12 +2927,10 @@
       "H": {
         "directionLabel": "Hausfeldstraße U",
         "stops": [
-          2739,
-          1084,
-          1083,
-          3316,
-          3317,
-          8190,
+          1072,
+          1071,
+          8645,
+          3110,
           3111,
           3112,
           3005,
@@ -2903,7 +2940,7 @@
         ]
       },
       "R": {
-        "directionLabel": "Hirschstetten Ort",
+        "directionLabel": "Contiweg",
         "stops": [
           2736,
           2737,
@@ -2913,7 +2950,10 @@
           3010,
           3117,
           3118,
-          2739
+          2739,
+          1084,
+          8219,
+          1072
         ]
       }
     }
@@ -3269,7 +3309,7 @@
   },
   "399": {
     "type": "ptTramWLB",
-    "lineLabel": "WLB",
+    "lineLabel": "LB",
     "directions": {
       "H": {
         "directionLabel": "Baden Josefsplatz",
@@ -3393,33 +3433,30 @@
     "lineLabel": "2A",
     "directions": {
       "H": {
-        "directionLabel": "Schwarzenbergplatz",
+        "directionLabel": "Obere Augartenstraße",
         "stops": [
+          2915,
+          2933,
           2934,
-          43,
-          2941,
-          3350,
-          3351,
-          2938,
-          2926,
-          2899,
-          2901,
-          2920
+          3982,
+          2397,
+          2398,
+          2388
         ]
       },
       "R": {
-        "directionLabel": "Schwedenplatz U",
+        "directionLabel": "Stephansplatz U",
         "stops": [
-          2920,
-          2923,
-          2924,
-          2935,
-          2945,
-          2914,
+          2388,
+          3374,
+          2389,
+          2390,
+          3978,
+          3979,
+          2925,
+          2922,
           2944,
-          2915,
-          2933,
-          2934
+          2915
         ]
       }
     }
@@ -3429,7 +3466,24 @@
     "lineLabel": "3A",
     "directions": {
       "H": {
-        "directionLabel": "Stubentor U",
+        "directionLabel": "Schottenring U",
+        "stops": [
+          2923,
+          3985,
+          3986,
+          3987,
+          3988,
+          2902,
+          2903,
+          2904,
+          2905,
+          2906,
+          2947,
+          2940
+        ]
+      },
+      "R": {
+        "directionLabel": "Oper, Karlsplatz >",
         "stops": [
           2940,
           2941,
@@ -3439,20 +3493,11 @@
           2944,
           2915,
           2916,
-          2917
-        ]
-      },
-      "R": {
-        "directionLabel": "Schottenring U",
-        "stops": [
-          2917,
-          2902,
-          2903,
-          2904,
-          2905,
-          2906,
-          2947,
-          2940
+          3983,
+          3984,
+          5084,
+          2920,
+          2923
         ]
       }
     }
@@ -3666,7 +3711,7 @@
     "lineLabel": "9A",
     "directions": {
       "H": {
-        "directionLabel": "Bhf. Meidling S U",
+        "directionLabel": "Bhf. Meidling S U, Eichenstraße",
         "stops": [
           3207,
           3213,
@@ -3678,12 +3723,13 @@
           3219,
           3220,
           3221,
-          500
+          3200
         ]
       },
       "R": {
         "directionLabel": "Meidling Hauptstraße U",
         "stops": [
+          3200,
           500,
           3225,
           3201,
@@ -3716,6 +3762,7 @@
           2967,
           2968,
           2969,
+          8192,
           2970,
           2973,
           2972,
@@ -3756,6 +3803,7 @@
           657,
           2979,
           2976,
+          8193,
           2980,
           2981,
           2982,
@@ -3779,7 +3827,7 @@
       "H": {
         "directionLabel": "Bahnhof Heiligenstadt S U",
         "stops": [
-          2697,
+          2420,
           615,
           616,
           2691,
@@ -3825,8 +3873,7 @@
           2689,
           2747,
           5755,
-          2422,
-          2697
+          2422
         ]
       }
     }
@@ -5222,6 +5269,10 @@
           8834,
           8835,
           3959,
+          8193,
+          2980,
+          3871,
+          522,
           8836,
           8853,
           8837,
@@ -5245,7 +5296,11 @@
           8850,
           8851,
           8852,
+          5197,
+          3874,
+          5196,
           2969,
+          8192,
           2970,
           8833,
           8834
@@ -5478,7 +5533,7 @@
         ]
       },
       "R": {
-        "directionLabel": "Ring, Volkstheater U",
+        "directionLabel": "Parlament, U Volkstheater",
         "stops": [
           1420,
           1421,
@@ -5604,14 +5659,13 @@
       "H": {
         "directionLabel": "Ottakringer Bad",
         "stops": [
-          137,
+          2671,
           138,
           139,
           140,
           151,
           152,
           153,
-          2660,
           178,
           179,
           180,
@@ -5628,7 +5682,6 @@
           184,
           185,
           186,
-          2660,
           154,
           155,
           156,
@@ -5859,13 +5912,13 @@
           1570,
           1569,
           1571,
-          4840,
-          1572,
+          8227,
           1573,
           1574,
           1593,
           1575,
           1576,
+          8229,
           1577,
           2722,
           1578,
@@ -5885,13 +5938,13 @@
           1585,
           2723,
           1586,
+          8230,
           1587,
           1588,
           1594,
           773,
           1590,
-          1591,
-          4841,
+          8228,
           1592,
           1570
         ]
@@ -5964,7 +6017,6 @@
           1685,
           1692,
           1640,
-          3200,
           1683
         ]
       },
@@ -6501,7 +6553,7 @@
     "lineLabel": "68A",
     "directions": {
       "H": {
-        "directionLabel": "Laaer Berg, Kurpark Nordosteingang",
+        "directionLabel": "Laaer Berg",
         "stops": [
           2991,
           2990,
@@ -6521,7 +6573,6 @@
         "stops": [
           4836,
           4837,
-          4838,
           3013,
           3014,
           802,
@@ -6887,7 +6938,7 @@
     "lineLabel": "77A",
     "directions": {
       "H": {
-        "directionLabel": "Lusthaus",
+        "directionLabel": "Neu Marx",
         "stops": [
           2500,
           2501,
@@ -6897,14 +6948,41 @@
           257,
           258,
           2503,
-          1503,
-          2504,
-          2131,
-          2431,
-          2632,
-          2675,
-          2418,
-          2420,
+          2672,
+          3827,
+          3828,
+          3829,
+          3830
+        ]
+      },
+      "R": {
+        "directionLabel": "Rennweg S",
+        "stops": [
+          3830,
+          3831,
+          3832,
+          3833,
+          3834,
+          2523,
+          262,
+          263,
+          264,
+          265,
+          344,
+          280,
+          2500
+        ]
+      }
+    }
+  },
+  "478": {
+    "type": "ptBusCity",
+    "lineLabel": "78A",
+    "directions": {
+      "H": {
+        "directionLabel": "Lusthaus",
+        "stops": [
+          614,
           605,
           5790,
           975,
@@ -6917,7 +6995,7 @@
         ]
       },
       "R": {
-        "directionLabel": "Rennweg S",
+        "directionLabel": "Stadion U",
         "stops": [
           2136,
           2139,
@@ -6927,22 +7005,7 @@
           611,
           659,
           612,
-          2422,
-          2424,
-          2676,
-          2750,
-          2430,
-          2108,
-          2505,
-          960,
-          2523,
-          262,
-          263,
-          264,
-          265,
-          344,
-          280,
-          2500
+          614
         ]
       }
     }
@@ -7007,7 +7070,7 @@
     "lineLabel": "80A",
     "directions": {
       "H": {
-        "directionLabel": "Neu Marx",
+        "directionLabel": "Schlachthausgasse U",
         "stops": [
           3886,
           2101,
@@ -7017,24 +7080,15 @@
           2105,
           2106,
           2146,
-          2430,
-          2108,
+          3608,
           2505,
-          2672,
-          3827,
-          3828,
-          3829,
-          3830
+          1503
         ]
       },
       "R": {
         "directionLabel": "Praterstern SU",
         "stops": [
-          3830,
-          3831,
-          3832,
-          3833,
-          3834,
+          1503,
           2504,
           2111,
           2112,
@@ -7566,6 +7620,7 @@
           8074,
           8075,
           8138,
+          2870,
           8139
         ]
       },
@@ -7573,6 +7628,7 @@
         "directionLabel": "Großer Biberhaufen",
         "stops": [
           8139,
+          2861,
           8059,
           8060,
           8061,
@@ -8511,8 +8567,9 @@
         "directionLabel": "Otto Wagner Areal",
         "stops": [
           1678,
-          1375,
-          1376,
+          8225,
+          8226,
+          5085,
           1377,
           1378,
           1379,
@@ -8565,7 +8622,8 @@
       "H": {
         "directionLabel": "Hütteldorf, Bujattigasse",
         "stops": [
-          5607,
+          1678,
+          8225,
           1440,
           1441,
           1486,
@@ -8625,7 +8683,7 @@
           5692,
           5693,
           1680,
-          5607
+          1678
         ]
       }
     }
@@ -9107,7 +9165,6 @@
           253,
           338,
           296,
-          1495,
           2528,
           256,
           257,
@@ -9127,6 +9184,7 @@
           2604,
           2516,
           2517,
+          5088,
           2523,
           262,
           2524,
@@ -9138,6 +9196,58 @@
           10,
           12,
           5606
+        ]
+      }
+    }
+  },
+  "626": {
+    "type": "ptTram",
+    "lineLabel": "26E",
+    "directions": {
+      "H": {
+        "directionLabel": "Floridsdorf S U",
+        "stops": [
+          2373,
+          7434,
+          7487,
+          7486,
+          7435
+        ]
+      },
+      "R": {
+        "directionLabel": "Josef-Baumann-Gasse",
+        "stops": [
+          7435,
+          2370,
+          2371,
+          7436,
+          2373
+        ]
+      }
+    }
+  },
+  "627": {
+    "type": "ptTram",
+    "lineLabel": "26E",
+    "directions": {
+      "H": {
+        "directionLabel": "Floridsdorf S U",
+        "stops": [
+          2373,
+          7434,
+          7487,
+          7486,
+          7435
+        ]
+      },
+      "R": {
+        "directionLabel": "Josef-Baumann-Gasse",
+        "stops": [
+          7435,
+          2370,
+          2371,
+          7436,
+          2373
         ]
       }
     }
