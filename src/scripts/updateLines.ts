@@ -11,6 +11,7 @@ const data: LineData = JSON.parse(file);
 const linesRes = await fetch(
   "https://www.wienerlinien.at/ogd_realtime/doku/ogd/wienerlinien-ogd-linien.csv",
 );
+if (!linesRes.ok) throw new Error(`linien.csv: ${linesRes.status}`);
 const linesText = await linesRes.text();
 const lines: {
   LineID: string;
@@ -64,6 +65,8 @@ parseString(linesText, { headers: true, delimiter: ";" })
     const lineRoutesRes = await fetch(
       "https://www.wienerlinien.at/ogd_realtime/doku/ogd/wienerlinien-ogd-fahrwegverlaeufe.csv",
     );
+    if (!lineRoutesRes.ok)
+      throw new Error(`fahrwegverlaeufe.csv: ${lineRoutesRes.status}`);
     const lineRoutesText = await lineRoutesRes.text();
     const lineRoutes: {
       LineID: string;
@@ -98,6 +101,7 @@ parseString(linesText, { headers: true, delimiter: ";" })
         const stopsRes = await fetch(
           "https://www.wienerlinien.at/ogd_realtime/doku/ogd/wienerlinien-ogd-haltepunkte.csv",
         );
+        if (!stopsRes.ok) throw new Error(`haltepunkte.csv: ${stopsRes.status}`);
         const stopsText = await stopsRes.text();
         const stops: {
           StopID: string;
@@ -147,8 +151,17 @@ parseString(linesText, { headers: true, delimiter: ";" })
               }
             }
 
+            // don't overwrite a good file with one the app cannot draw
+            for (const lineId in data) {
+              if (
+                !data[lineId].directions.H.stops.length ||
+                !data[lineId].directions.R.stops.length
+              )
+                throw new Error(`no stops for line ${lineId}, not writing`);
+            }
+
             console.log(`Total number of lines: ${Object.keys(data).length}`);
-            await fs.writeFile(FILE_PATH, JSON.stringify(data));
+            await fs.writeFile(FILE_PATH, JSON.stringify(data, null, 2) + "\n");
             console.log("Success");
           });
       });
