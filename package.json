@@ -10,8 +10,8 @@
     "updateLines": "tsx src/scripts/updateLines.ts"
   },
   "dependencies": {
-    "@astrojs/node": "^9.5.2",
-    "@astrojs/react": "^4.4.2",
+    "@astrojs/node": "^11.1.14",
+    "@astrojs/react": "^7.1.9",
     "@fast-csv/parse": "^5.0.5",
     "@plausible-analytics/tracker": "^0.4.4",
     "@protomaps/basemaps": "^5.5.1",
@@ -19,10 +19,10 @@
     "@radix-ui/react-popover": "^1.1.6",
     "@radix-ui/react-separator": "^1.1.7",
     "@radix-ui/react-slot": "^1.1.2",
-    "@tailwindcss/vite": "^4.0.5",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.0.4",
     "@types/react-dom": "^19.0.2",
-    "astro": "^5.17.1",
+    "astro": "^7.4.13",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "1.0.4",
@@ -34,13 +34,13 @@
     "react-map-gl": "^8.0.4",
     "sharp": "^0.33.5",
     "tailwind-merge": "^3.0.1",
-    "tailwindcss": "^4.0.5",
+    "tailwindcss": "^4.3.5",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^1.1.2",
     "zustand": "^5.0.3"
   },
   "devDependencies": {
-    "@types/node": "^22.10.5",
+    "@types/node": "^26.6.11",
     "tsx": "^4.21.0"
   },
   "packageManager": "pnpm@9.15.5+sha512.845196026aab1cc3f098a0474b64dfbab2afe7a1b4e91dd86895d8e4aa32a7a6d03049e2d0ad770bbe4de023a7122fb68c1a1d6e0d033c7076085f9d5d4800d4"

@@ -1,4 +1,4 @@
-FROM node:lts-alpine AS base
+FROM node:24-alpine AS base
 
 ARG PLAUSIBLE_ENDPOINT
 ARG PLAUSIBLE_DOMAIN
