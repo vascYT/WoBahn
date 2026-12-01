@@ -4,11 +4,10 @@ ARG PLAUSIBLE_ENDPOINT
 ARG PLAUSIBLE_DOMAIN
 
 ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
+COPY --from=ghcr.io/pnpm/pnpm:12.21.0-alpine /opt/pnpm /opt/pnpm
+ENV PATH="/opt/pnpm:$PNPM_HOME:$PATH"
 WORKDIR /app
 COPY . .
-RUN npm i -g corepack@latest 
-RUN corepack enable
 
 FROM base AS prod-deps
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod --frozen-lockfile
