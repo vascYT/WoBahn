@@ -1,6 +1,6 @@
-import type { LatLngTuple } from "leaflet";
-import type lines from "../lib/lines";
 import type { TrafficInfo } from "./wiener_linien";
+
+type LatLngTuple = [number, number];
 
 export type RouteRes = {
   stations: Station[];

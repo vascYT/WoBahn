@@ -1,5 +1,5 @@
 import { useImperativeHandle, useRef, useState, type RefObject } from "react";
-import { Marker, Popup, type MarkerProps } from "react-map-gl/maplibre";
+import { Marker, Popup } from "react-map-gl/maplibre";
 
 function easeInOutCubic(x: number): number {
   return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;

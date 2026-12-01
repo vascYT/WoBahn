@@ -4,7 +4,7 @@ export type LineData = {
   [line: string]: {
     type: LineType;
     lineLabel: string;
-    color: string?;
+    color?: string;
     directions: {
       H: {
         directionLabel: string;

@@ -81,7 +81,6 @@ const getNextDepatureDate = (departure: DepartureTime) =>
     : new Date(Date.now() + departure.countdown * 60 * 1000).toISOString();
 
 export function parseCoordinates(monitors: Monitor[], route: Route) {
-  const line = route.getLine();
   const stops = route.getDirection().stops;
 
   // Get train coordinates

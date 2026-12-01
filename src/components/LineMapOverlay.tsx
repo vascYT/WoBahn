@@ -4,7 +4,7 @@ import SilberpfeilIcon from "../assets/silberpfeil.png";
 import StationIcon from "../assets/metro-station.svg";
 import { useEffect, useRef, useState } from "react";
 import { useRouteStore } from "@/hooks/useRouteStore";
-import type { LineType, Station, Vehicle } from "@/types/api";
+import type { Station, Vehicle } from "@/types/api";
 import { cn, getRelativeSeconds } from "@/lib/utils";
 import useCountdown from "@/hooks/useCountdown";
 import { Accessibility } from "lucide-react";
