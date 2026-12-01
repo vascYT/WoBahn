@@ -101,8 +101,8 @@ export interface TrafficInfo {
   description: string;
   time: Time;
   attributes: Attributes4;
-  relatedLines: string[];
-  relatedStops: number[];
+  relatedLines?: string[];
+  relatedStops?: number[];
 }
 
 export interface Time {

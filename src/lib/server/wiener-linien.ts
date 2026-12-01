@@ -165,20 +165,15 @@ export function parseCoordinates(monitors: Monitor[], route: Route) {
 
 export function parseTrafficInfos(trafficInfos: TrafficInfo[], route: Route) {
   const stopIds = route.getDirection().stops;
+  const label = route.getLine().lineLabel;
 
-  const data: TrafficInfo[] = [];
-  for (const stopId of stopIds) {
-    for (const trafficInfo of trafficInfos) {
-      if (
-        trafficInfo.relatedStops.includes(stopId) &&
-        !trafficInfos
-          .map((trafficInfo) => trafficInfo.name)
-          .includes(trafficInfo.name)
-      ) {
-        trafficInfos.push(trafficInfo);
-      }
-    }
-  }
+  // the API sends either relatedLines (line labels) or relatedStops, sometimes neither
+  const related = trafficInfos.filter(
+    (info) =>
+      info.relatedLines?.includes(label) ||
+      info.relatedStops?.some((id) => stopIds.includes(id)),
+  );
+  const byName = new Map(related.map((info) => [info.name, info] as const));
 
-  return data;
+  return [...byName.values()];
 }
