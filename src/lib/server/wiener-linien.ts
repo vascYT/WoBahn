@@ -103,6 +103,7 @@ export function parseCoordinates(monitors: Monitor[], route: Route) {
 
     const departure = monitor.lines[0].departures.departure[0];
     const previousDepature = previousMonitor.lines[0].departures.departure[0];
+    if (!departure || !previousDepature) continue; // skip, if there is no departure to place a train with
 
     const [prvLng, prvLat] = previousMonitor.locationStop.geometry.coordinates;
     const [lng, lat] = monitor.locationStop.geometry.coordinates;
