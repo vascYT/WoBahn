@@ -27,23 +27,46 @@ export function getVehicleId(
   return existingTrain ? existingTrain.id : crypto.randomUUID();
 }
 
+const BASE_URL =
+  "https://www.wienerlinien.at/ogd_realtime/monitor?activateTrafficInfo=stoerunglang&";
+const MAX_STOPS = 400;
+
 export async function fetchMonitors(routesStr: string[]) {
-  let url =
-    "https://www.wienerlinien.at/ogd_realtime/monitor?activateTrafficInfo=stoerunglang&";
-
-  const stopIds = [];
+  const stopIds = new Set<number>();
   for (const routeStr of routesStr) {
-    stopIds.push(...Route.fromString(routeStr).getDirection().stops);
+    for (const id of Route.fromString(routeStr).getDirection().stops) {
+      stopIds.add(id);
+    }
   }
-  // using a set removes any duplicate values
-  url += [...new Set(stopIds)].map((id) => `stopId=${id}`).join("&");
-  if (import.meta.env.DEV) console.log(`Refetching ${url}`);
 
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Monitor API responded ${res.status}`);
-  const data = await res.json();
+  const ids = [...stopIds];
+  const chunks = Array.from(
+    { length: Math.ceil(ids.length / MAX_STOPS) },
+    (_, i) => ids.slice(i * MAX_STOPS, (i + 1) * MAX_STOPS),
+  );
 
-  return data as MonitorRes;
+  const answers: MonitorRes[] = [];
+  for (const chunk of chunks) {
+    const url = BASE_URL + chunk.map((id) => `stopId=${id}`).join("&");
+    if (import.meta.env.DEV) console.log(`Refetching ${url}`);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Monitor API responded ${res.status}`);
+    answers.push(await res.json());
+  }
+
+  return {
+    data: {
+      monitors: answers.flatMap((a) => a.data.monitors),
+      trafficInfos: [
+        ...new Map(
+          answers
+            .flatMap((a) => a.data.trafficInfos ?? [])
+            .map((t) => [t.name, t]),
+        ).values(),
+      ],
+    },
+    message: answers[0]?.message,
+  } as MonitorRes;
 }
 
 export function getCachedRoute(routeStr: string) {
