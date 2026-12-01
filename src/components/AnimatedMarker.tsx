@@ -30,10 +30,17 @@ export default function AnimatedMarker({
 
   const moveMarker = (
     newPos: { lat: number; lng: number },
-    duration: number
+    duration: number,
   ) => {
+    const myGen = ++genRef.current; // stops a running animation
+    if (duration <= 0) {
+      // anything below 1ms would never end the loop below
+      setPosition(newPos);
+      isMoving.current = false;
+      return;
+    }
+
     isMoving.current = true;
-    const myGen = ++genRef.current;
     const start = position;
     const startTime = performance.now();
 
