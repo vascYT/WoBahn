@@ -11,7 +11,7 @@ type Callback = (data: RouteRes) => void;
 
 export class LocationController {
   private static instance: LocationController;
-  private emitter = new EventEmitter();
+  private emitter = new EventEmitter().setMaxListeners(1000);
   private updateInterval: NodeJS.Timeout | null = null;
 
   public static getInstance() {
