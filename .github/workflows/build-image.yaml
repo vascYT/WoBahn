@@ -29,6 +29,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Generate line data
+        run: pnpm updateLines
+
       - name: Typecheck
         run: pnpm check
 

@@ -4,6 +4,9 @@ dist/
 # generated types
 .astro/
 
+# generated line data, see pnpm updateLines
+src/assets/lines.json
+
 # dependencies
 node_modules/
 

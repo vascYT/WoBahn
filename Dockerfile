@@ -15,6 +15,8 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod --frozen-l
 
 FROM base AS build
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+# regenerate the line data so the image never ships a stale copy, and fail the build if upstream is broken
+RUN pnpm updateLines
 ENV PUBLIC_PLAUSIBLE_ENDPOINT=$PLAUSIBLE_ENDPOINT
 ENV PUBLIC_PLAUSIBLE_DOMAIN=$PLAUSIBLE_DOMAIN
 RUN pnpm run build

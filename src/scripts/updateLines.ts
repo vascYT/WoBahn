@@ -5,7 +5,10 @@ import type { LineData } from "@/types/common";
 
 const FILE_PATH = "./src/assets/lines.json";
 
-const file = await fs.readFile(FILE_PATH, { encoding: "utf-8" });
+// the file is generated, so it may not exist yet
+const file = await fs
+  .readFile(FILE_PATH, { encoding: "utf-8" })
+  .catch(() => "{}");
 const data: LineData = JSON.parse(file);
 
 const linesRes = await fetch(
@@ -101,7 +104,8 @@ parseString(linesText, { headers: true, delimiter: ";" })
         const stopsRes = await fetch(
           "https://www.wienerlinien.at/ogd_realtime/doku/ogd/wienerlinien-ogd-haltepunkte.csv",
         );
-        if (!stopsRes.ok) throw new Error(`haltepunkte.csv: ${stopsRes.status}`);
+        if (!stopsRes.ok)
+          throw new Error(`haltepunkte.csv: ${stopsRes.status}`);
         const stopsText = await stopsRes.text();
         const stops: {
           StopID: string;
