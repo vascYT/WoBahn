@@ -28,10 +28,7 @@ export default function MapView() {
         zoom: 12,
       }}
       style={{ flexGrow: 1, width: "100vw" }}
-      maxBounds={[
-        [16.114197, 48.063397],
-        [16.638794, 48.356249],
-      ]}
+      maxBounds={[16.114197, 48.063397, 16.638794, 48.356249]}
       minZoom={10}
       mapStyle={{
         version: 8,
